@@ -18,6 +18,15 @@ public class InputHandler : MonoBehaviour
         return movement;
     }
 
+    public bool UpdateShoot()
+    {
+        if(Input.GetKeyDown(KeyCode.Space))
+        {
+            return true;
+        }
+        return false;
+    }
+
     public bool UpdateSpeed()
     {
         float moveX = Input.GetAxisRaw("Horizontal");

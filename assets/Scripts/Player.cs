@@ -4,6 +4,8 @@ public class Player : Sprite
 {
     public InputHandler input;
 
+    private Shooter shooter;
+
     
     public override void Move()
     {
@@ -36,7 +38,16 @@ public class Player : Sprite
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
+        shooter = gameObject.GetComponent<Shooter>();
         base.Start();
+    }
+
+    private void Shoot()
+    {
+        if(input.UpdateShoot())
+        {
+            shooter.Shoot();
+        }
     }
 
     // Update is called once per frame
@@ -45,5 +56,6 @@ public class Player : Sprite
         direction = input.UpdateKeyBoardInput();
         base.Update();
         RotateSprite();
+        Shoot();
     }
 }
