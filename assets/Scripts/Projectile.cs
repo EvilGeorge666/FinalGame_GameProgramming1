@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class Projectile : Sprite
 {
+    public string opponentTag;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Start()
     {
@@ -22,12 +23,12 @@ public class Projectile : Sprite
     {
         if (collision != null)
         {
-            if(collision.collider.tag == "Enemy")
+            if(collision.collider.tag == opponentTag)
             {
-                Enemy enemy = collision.gameObject.GetComponent<Enemy>();
-                if(enemy != null)
+                Sprite opponent = collision.gameObject.GetComponent<Sprite>();
+                if(opponent != null)
                 {
-                    enemy.TakeDamage(damage);
+                    opponent.TakeDamage(damage);
                 }
             }
             this.gameObject.SetActive(false);

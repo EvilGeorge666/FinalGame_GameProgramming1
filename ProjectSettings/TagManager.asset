@@ -7,6 +7,7 @@ TagManager:
   - PlayerProjectile
   - Wall
   - Enemy
+  - EnemyProjectile
   layers:
   - Default
   - TransparentFX
@@ -14,7 +15,7 @@ TagManager:
   - Player
   - Water
   - UI
-  - 
+  - Enemy
   - 
   - 
   - 

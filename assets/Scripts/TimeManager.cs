@@ -2,15 +2,14 @@ using UnityEngine;
 
 public class TimeManager : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public double elapsedTime = 0;
 
     // Update is called once per frame
     void Update()
     {
-        
+       if(GameStateManager.state == GameState.Playing)
+        {
+            elapsedTime += Time.deltaTime;
+        }
     }
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyHitBox : MonoBehaviour
+public class AttackRange : MonoBehaviour
 {
     public Enemy parentEnemy;
     // Start is called once before the first execution of Update after the MonoBehaviour is created

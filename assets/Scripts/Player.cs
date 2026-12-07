@@ -3,6 +3,7 @@ using UnityEngine;
 public class Player : Sprite
 {
     public InputHandler input;
+    public UIHandler UI;
 
     private Shooter shooter;
 
@@ -46,16 +47,31 @@ public class Player : Sprite
     {
         if(input.UpdateShoot())
         {
-            shooter.Shoot();
+            Debug.Log(direction);
+            shooter.Shoot(rotation);
         }
     }
 
     // Update is called once per frame
     protected override void Update()
     {
-        direction = input.UpdateKeyBoardInput();
-        base.Update();
-        RotateSprite();
-        Shoot();
+        if (GameStateManager.state == GameState.Playing)
+        {
+            direction = input.UpdateKeyBoardInput();
+            base.Update();
+            RotateSprite();
+            Shoot();
+        }
+    }
+
+    public override void TakeDamage(float damage)
+    {
+        Health -= damage;
+        if (Health <= 0)
+        {
+            Health = 0;
+            this.gameObject.SetActive(false);
+            UI.GameOver();
+        }
     }
 }

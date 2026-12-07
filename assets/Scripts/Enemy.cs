@@ -11,6 +11,7 @@ public class Enemy : Sprite
 
     public float attackCoolDown;
     public float attackCoolDownTimer;
+    public float targetDistance;
     public Transform attackTarget;
 
     private float moveDuration;
@@ -24,8 +25,11 @@ public class Enemy : Sprite
     // Update is called once per frame
     protected override void Update()
     {
-        UpdateState();
-        base.Update();
+        if (GameStateManager.state == GameState.Playing)
+        {
+            UpdateState();
+            base.Update();
+        }
     }
 
     protected virtual void Idle()
@@ -54,7 +58,10 @@ public class Enemy : Sprite
         );
         */
         speed = maxSpeed;
-        transform.position = Vector2.MoveTowards(transform.position, desiredPosition, speed * Time.deltaTime);
+        if (attackTarget != null && Vector3.Distance(transform.position, attackTarget.position) > targetDistance)
+        {
+            transform.position = Vector2.MoveTowards(transform.position, desiredPosition, speed * Time.deltaTime);
+        }
     }
 
     protected virtual void Attacking()
@@ -124,10 +131,6 @@ public class Enemy : Sprite
 
     public void OnHitBoxEnter(Collider2D collision)
     {
-        if (collision.tag == "PlayerProjectile")
-        {
-
-        }
         if (collision.tag == "Player")
         {
             //Attack
@@ -139,7 +142,6 @@ public class Enemy : Sprite
     {
         if (collision.tag == "Player")
         {
-            Debug.Log("Stopped touching");
             state = EnemyState.Chasing;
         }
     }

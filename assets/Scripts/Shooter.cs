@@ -21,9 +21,9 @@ public class Shooter : MonoBehaviour
         RemoveProjectiles();
     }
 
-    public void Shoot()
+    public void Shoot(Quaternion rotation)
     {
-        projectiles.Add((GameObject)Instantiate(projectilePrefab, this.transform.localPosition, this.transform.rotation));
+        projectiles.Add((GameObject)Instantiate(projectilePrefab, this.transform.localPosition, rotation));
     }
 
     private void RemoveProjectiles()
@@ -31,7 +31,7 @@ public class Shooter : MonoBehaviour
         projectilesToRemove.Clear();
         foreach (var item in projectiles)
         {
-            if (item.activeSelf)
+            if (!item.activeSelf)
             {
                 projectilesToRemove.Add(item);
             }

@@ -6,17 +6,18 @@ public class Sprite : MonoBehaviour
     public float acceleration = 5f;
     public float maxSpeed = 20f;
     public float speed = 0;
-    public float rotation = 0;
+    public float rotationSpeed = 0;
 
     public float MaxHealth;
     public float Health;
     public float damage;
+    protected Quaternion rotation;
     protected void RotateSprite()
     {
         if (direction != Vector3.zero)
         {
-            Quaternion toRotation = Quaternion.LookRotation(Vector3.forward, direction);
-            transform.rotation = Quaternion.RotateTowards(transform.rotation, toRotation, rotation * Time.deltaTime);
+            rotation = Quaternion.LookRotation(Vector3.forward, direction);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, rotation, rotationSpeed * Time.deltaTime);
         }
     }
 
